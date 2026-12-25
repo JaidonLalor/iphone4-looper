@@ -7,8 +7,9 @@ usage: make_icon.py <folder> [zoomed preview.png]
 import math, struct, sys, zlib
 
 INK, CREAM, MATCHA, WHITE = (13, 14, 13), (232, 234, 226), (166, 187, 133), (255, 255, 255)
+MARGIN, SIZE = 7.5, 42  # of black around the pattern, and its width, in points
 CELLS = 7  # across and down
-PLAYHEAD = (33, 3)  # dot across, row of cells down
+PLAYHEAD = (24, 3)  # dot across, row of cells down
 PATTERN = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 
 def shade(column, row):
@@ -17,8 +18,9 @@ def shade(column, row):
 
 def art(x, y):
     """The color of the dot at a point. Dots are 1 point."""
-    x, y = min(56, max(0, int(x))), min(56, max(0, int(y)))
-    column, row = x * CELLS // 57, y * CELLS // 57
+    x, y = math.floor(x - MARGIN), math.floor(y - MARGIN)
+    if not (0 <= x < SIZE and 0 <= y < SIZE): return INK
+    column, row = x * CELLS // SIZE, y * CELLS // SIZE
     head, line = PLAYHEAD
     if row == line and head - 1 <= x <= head + 2: return WHITE if head <= x < head + 2 else INK
     if shade(column, row) <= PATTERN[y % 4][x % 4]: return INK
