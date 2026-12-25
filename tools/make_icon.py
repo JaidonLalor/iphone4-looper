@@ -19,16 +19,16 @@ LETTER = [
     ".5f8.",
     ".5ff5",
 ]
-LEFT, UP = 18.5, 11.5  # points from the icon's corner: a touch high, since the faint top weighs less
-CELL = 4  # points per gray pixel, one dot each way per point
+LEFT, UP = 17.5, 10.5  # points from the icon's corner, which centers it
+CELL = 4.5  # points per gray pixel; dots stay 1 point, so they stay sharp
 PATTERN = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 
 def lit(x, y):
     """Is this point inside a dot of the letter?"""
     x, y = math.floor(x - LEFT), math.floor(y - UP)
     if not (0 <= x < CELL * len(LETTER[0]) and 0 <= y < CELL * len(LETTER)): return False
-    shade = LETTER[y // CELL][x // CELL]
-    return shade != "." and int(shade, 16) * 16 / 15 > PATTERN[y % 4][x % 4] + 0.5
+    shade = LETTER[int(y / CELL)][int(x / CELL)]
+    return shade != "." and int(shade, 16) * 16 / 15 > PATTERN[y % 4][(x - 1) % 4] + 0.5  # shifted so the left edge is even
 
 def mix(a, b, t): return tuple(p + (q - p) * t for p, q in zip(a, b))
 
