@@ -1,0 +1,8 @@
+Package: local.looper
+Name: Looper
+Version: 0.8
+Architecture: iphoneos-arm
+Section: Applications
+Maintainer: local
+Depends: firmware (>= 4.0)
+Description: Seamless loop player for iOS 4.2.6

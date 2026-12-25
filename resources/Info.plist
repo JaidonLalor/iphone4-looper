@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleDisplayName</key><string>Looper</string>
+	<key>CFBundleExecutable</key><string>Looper</string>
+	<key>CFBundleIdentifier</key><string>local.looper</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleName</key><string>Looper</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>0.8</string>
+	<key>CFBundleVersion</key><string>1</string>
+	<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>local.looper</string><key>CFBundleURLSchemes</key><array><string>looper</string></array></dict></array>
+	<key>LSRequiresIPhoneOS</key><true/>
+	<key>MinimumOSVersion</key><string>4.0</string>
+	<key>UIBackgroundModes</key><array><string>audio</string></array>
+	<key>CFBundleIconFiles</key><array><string>Icon.png</string><string>Icon@2x.png</string></array>
+	<key>UIPrerenderedIcon</key><true/>
+	<key>UIAppFonts</key><array><string>Geist-Regular.otf</string><string>JetBrainsMono-Regular.ttf</string></array>
+	<key>UIStatusBarStyle</key><string>UIStatusBarStyleBlackOpaque</string>
+	<key>UIDeviceFamily</key><array><integer>1</integer></array>
+</dict>
+</plist>

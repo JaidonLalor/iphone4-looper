@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>artist</key>
+	<string>Nujabes</string>
+	<key>title</key>
+	<string>City Lights</string>
+	<key>wave</key>
+	<data>
+	DgQQBA4EDwMKAg8DDAUPBQwEDgUMAwwECwENAw4DDwMQBA4EEAQNAg4ECwIQBgwEDQYN
+	Aw0FDAELBAwBDQUPAw0EEAUNBBACCwMPAwsFDwYL
+	</data>
+</dict>
+</plist>

@@ -1,0 +1,9 @@
+# Where each loop was cut from its hour-long edit, in samples at 44.1 kHz, for tools/cut_loop.c.
+# loop | source | start | length
+Aruarian Dance | Aruarian Dance (Homework Edit).mp3 | 1557171 | 9173493
+City Lights | City Lights (Homework Edit).mp3 | 8543340 | 8043610
+Colors of You | Colors of You (Extended 1 hour version).mp3 | 8700492 | 4651762
+Feather | Feather (Homework Edit).mp3 | 7571970 | 7571970
+Feel The Void | Feel The Void (Extended).mp3 | 8357854 | 6254324
+Genome | Genome (Homework Edit).mp3 | 9386750 | 6987060
+Spiritual State | Spiritual State (Extended).mp3 | 16509269 | 16509269

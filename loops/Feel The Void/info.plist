@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>artist</key>
+	<string>Fat Jon</string>
+	<key>title</key>
+	<string>Feel The Void</string>
+	<key>wave</key>
+	<data>
+	CwcNDgYHCAsFEAsIBwoHEAYLCQoFEAsGDQcIDRAGCAsKCBABAQsNAxAGCQoKCA0BAQIH
+	BRAOBQgGCQoQBgQEDQUPCgkHCQgQBwkKCgMQCgUJ
+	</data>
+</dict>
+</plist>
