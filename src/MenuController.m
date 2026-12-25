@@ -4,6 +4,7 @@
 #import "Pixels.h"
 #import "PlayerController.h"
 #import "Theme.h"
+#import <QuartzCore/QuartzCore.h>
 
 #pragma mark - Row
 
@@ -12,7 +13,7 @@
     UILabel *_number, *_title, *_time;
 }
 - (void)show:(Loop *)loop number:(int)number;
-- (void)update; // call often: shows whether it is playing, and where
+- (void)update; // call often: shows whether it is playing
 @end
 
 @implementation LoopCell
@@ -32,15 +33,15 @@
     _loop = [loop retain];
     _number.text = [NSString stringWithFormat:@"%02d", number];
     _title.text = loop.title;
+    _time.text = ClockString(loop.duration);
     [self update];
 }
 
 - (void)update {
     LoopPlayer *player = [LoopPlayer shared];
-    BOOL current = [_loop.folder isEqualToString:player.path], playing = current && player.playing;
+    BOOL playing = player.playing && [_loop.folder isEqualToString:player.path];
     _title.textColor = playing ? Leaf() : Ink();
     _number.textColor = _time.textColor = playing ? Leaf() : Gray();
-    SetText(_time, ClockString(current ? player.position : _loop.duration));
 }
 
 - (void)setHighlighted:(BOOL)highlighted animated:(BOOL)animated {
@@ -62,6 +63,18 @@
     UITableView *_table;
     Logo *_logo;
     NSTimer *_timer;
+    // The loaded loop, along the bottom
+    UIView *_now;
+    UILabel *_nowTitle, *_nowPass;
+    PixelTime *_nowTime;
+    PixelIcon *_nowIcon;
+}
+
+- (void)addNowButton:(CGRect)frame action:(SEL)action {
+    UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
+    button.frame = frame;
+    [button addTarget:self action:action forControlEvents:UIControlEventTouchUpInside];
+    [_now addSubview:button];
 }
 
 - (void)loadView {
@@ -71,7 +84,7 @@
     _logo = [[[Logo alloc] initWithOrigin:CGPointMake(18, 20)] autorelease];
     [view addSubview:_logo];
 
-    _table = [[[UITableView alloc] initWithFrame:CGRectMake(0, 60, 320, 400) style:UITableViewStylePlain] autorelease];
+    _table = [[[UITableView alloc] initWithFrame:CGRectMake(0, 60, 320, 324) style:UITableViewStylePlain] autorelease];
     _table.backgroundColor = [UIColor clearColor];
     _table.separatorStyle = UITableViewCellSeparatorStyleNone;
     _table.rowHeight = 40;
@@ -79,11 +92,54 @@
     _table.dataSource = self;
     _table.delegate = self;
     [view addSubview:_table];
+
+    _now = [[[UIView alloc] initWithFrame:CGRectMake(4, 392, 312, 64)] autorelease];
+    _now.backgroundColor = Ink();
+    _now.layer.cornerRadius = 5;
+    [view addSubview:_now];
+    _nowTitle = AddLabel(_now, CGRectMake(14, 13, 160, 20), Sans(15), Paper());
+    _nowPass = AddLabel(_now, CGRectMake(14, 35, 160, 14), Mono(10), [Paper() colorWithAlphaComponent:0.6]);
+    _nowTime = [[[PixelTime alloc] initWithPoint:CGPointMake(248, 21) pixel:3 align:NSTextAlignmentRight] autorelease];
+    [_now addSubview:_nowTime];
+    _nowIcon = [[[PixelIcon alloc] initWithOrigin:CGPointMake(280, 25)] autorelease];
+    _nowIcon.color = Paper();
+    [_now addSubview:_nowIcon];
+    [self addNowButton:CGRectMake(0, 0, 258, 64) action:@selector(openCurrent)];
+    [self addNowButton:CGRectMake(258, 0, 54, 64) action:@selector(toggle)];
+}
+
+- (Loop *)current {
+    for (Loop *loop in _loops) if ([loop.folder isEqualToString:[LoopPlayer shared].path]) return loop;
+    return nil;
 }
 
 - (void)refresh {
     [[_table visibleCells] makeObjectsPerformSelector:@selector(update)];
-    _logo.running = [LoopPlayer shared].playing;
+    LoopPlayer *player = [LoopPlayer shared];
+    _logo.running = player.playing;
+
+    Loop *loop = [self current];
+    _now.hidden = !loop;
+    if (!loop) return;
+    SetText(_nowTitle, loop.title);
+    SetText(_nowPass, [NSString stringWithFormat:@"LOOP %02d", player.passes + 1]);
+    _nowTime.text = ClockString(player.position);
+    _nowTime.color = player.playing ? Matcha() : Gray();
+    _nowIcon.icon = player.playing ? IconStop : IconPlay;
+}
+
+- (void)open:(Loop *)loop animated:(BOOL)animated {
+    PlayerController *player = [[[PlayerController alloc] initWithLoop:loop] autorelease];
+    [self.navigationController pushViewController:player animated:animated];
+}
+
+- (void)toggle {
+    [[LoopPlayer shared] toggle];
+    [self refresh];
+}
+
+- (void)openCurrent {
+    [self open:[self current] animated:YES];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -112,11 +168,6 @@
     if (!cell) cell = [[[LoopCell alloc] initWithReuseIdentifier:@"loop"] autorelease];
     [cell show:[_loops objectAtIndex:path.row] number:path.row + 1];
     return cell;
-}
-
-- (void)open:(Loop *)loop animated:(BOOL)animated {
-    PlayerController *player = [[[PlayerController alloc] initWithLoop:loop] autorelease];
-    [self.navigationController pushViewController:player animated:animated];
 }
 
 - (void)tableView:(UITableView *)table didSelectRowAtIndexPath:(NSIndexPath *)path {

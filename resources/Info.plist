@@ -9,7 +9,7 @@
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 	<key>CFBundleName</key><string>Looper</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
-	<key>CFBundleShortVersionString</key><string>0.8</string>
+	<key>CFBundleShortVersionString</key><string>0.9</string>
 	<key>CFBundleVersion</key><string>1</string>
 	<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>local.looper</string><key>CFBundleURLSchemes</key><array><string>looper</string></array></dict></array>
 	<key>LSRequiresIPhoneOS</key><true/>
