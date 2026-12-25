@@ -1,2 +1,3 @@
 build/
 loops/*/audio.pcm
+__pycache__/

@@ -4,8 +4,6 @@ panel. Cream has been played, matcha is still to come, and the playhead is betwe
 
 usage: make_icon.py <folder> [zoomed preview.png]
 """
-import os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../tools"))
 from icon import *
 
 PLAYHEAD = (24, 3)  # dot across, row of cells down
