@@ -4,6 +4,7 @@
 
 UIColor *Ink(void);    // player background, text on light
 UIColor *Paper(void);  // menu background, text and icons on dark
+UIColor *Tint(void);   // the selected row on the menu
 UIColor *Gray(void);   // switched off
 UIColor *Tile(void);   // panels on the player
 UIColor *Moss(void);   // unlit dots on a tile

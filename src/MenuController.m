@@ -10,10 +10,11 @@
 
 @interface LoopCell : UITableViewCell {
     Loop *_loop;
+    UIView *_tint;
     UILabel *_number, *_title, *_time;
 }
 - (void)show:(Loop *)loop number:(int)number;
-- (void)update; // call often: shows whether it is playing
+- (void)update; // call often: shows whether it is selected and playing
 @end
 
 @implementation LoopCell
@@ -21,6 +22,10 @@
 - (id)initWithReuseIdentifier:(NSString *)identifier {
     if (!(self = [super initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier])) return nil;
     self.selectionStyle = UITableViewCellSelectionStyleNone;
+    _tint = [[[UIView alloc] initWithFrame:CGRectMake(4, 0, 312, 40)] autorelease];
+    _tint.backgroundColor = Tint();
+    _tint.layer.cornerRadius = 5;
+    [self.contentView addSubview:_tint];
     _number = AddLabel(self.contentView, CGRectMake(18, 12, 30, 16), Mono(10), Gray());
     _title = AddLabel(self.contentView, CGRectMake(50, 9, 200, 22), Sans(15), Ink());
     _time = AddLabel(self.contentView, CGRectMake(242, 12, 60, 16), Mono(10), Gray());
@@ -39,7 +44,8 @@
 
 - (void)update {
     LoopPlayer *player = [LoopPlayer shared];
-    BOOL playing = player.playing && [_loop.folder isEqualToString:player.path];
+    BOOL selected = [_loop.folder isEqualToString:player.path], playing = selected && player.playing;
+    _tint.hidden = !selected;
     _title.textColor = playing ? Leaf() : Ink();
     _number.textColor = _time.textColor = playing ? Leaf() : Gray();
 }

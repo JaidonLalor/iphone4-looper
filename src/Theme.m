@@ -4,6 +4,7 @@
 
 UIColor *Ink(void) { RGB(15, 16, 14); }
 UIColor *Paper(void) { RGB(228, 230, 224); }
+UIColor *Tint(void) { RGB(207, 215, 192); }
 UIColor *Gray(void) { RGB(104, 108, 100); }
 UIColor *Tile(void) { RGB(62, 75, 50); }
 UIColor *Moss(void) { RGB(43, 53, 34); }
