@@ -1,34 +1,28 @@
 #!/usr/bin/env python3
-"""Draw the home screen icon: a tiny antialiased "l", enlarged until its gray pixels show,
-each one dithered.
+"""Draw the home screen icon: a drifting pattern of dithered cells, read like the player's scrub
+panel. Cream has been played, matcha is still to come, and the playhead is between them.
 
 usage: make_icon.py <folder> [zoomed preview.png]
 """
 import math, struct, sys, zlib
 
-TOP, BOTTOM, CREAM = (32, 33, 32), (14, 15, 14), (232, 234, 226)
-
-# How light each gray pixel of the letter is, 0 to f. After Baskerville SemiBold.
-LETTER = [
-    "1586.",
-    "4cf8.",
-    ".5f8.",
-    ".4f8.",
-    ".4f8.",
-    ".4f8.",
-    ".5f8.",
-    ".5ff5",
-]
-LEFT, UP = 17.5, 10.5  # points from the icon's corner, which centers it
-CELL = 4.5  # points per gray pixel; dots stay 1 point, so they stay sharp
+INK, CREAM, MATCHA, WHITE = (13, 14, 13), (232, 234, 226), (166, 187, 133), (255, 255, 255)
+CELLS = 7  # across and down
+PLAYHEAD = (33, 3)  # dot across, row of cells down
 PATTERN = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 
-def lit(x, y):
-    """Is this point inside a dot of the letter?"""
-    x, y = math.floor(x - LEFT), math.floor(y - UP)
-    if not (0 <= x < CELL * len(LETTER[0]) and 0 <= y < CELL * len(LETTER)): return False
-    shade = LETTER[int(y / CELL)][int(x / CELL)]
-    return shade != "." and int(shade, 16) * 16 / 15 > PATTERN[y % 4][(x - 1) % 4] + 0.5  # shifted so the left edge is even
+def shade(column, row):
+    """How light a cell is: 0 is black, 16 is solid."""
+    return 8 + 8 * math.sin(column * 0.9 + row * 0.7) * math.cos(row * 0.8 - column * 0.35)
+
+def art(x, y):
+    """The color of the dot at a point. Dots are 1 point."""
+    x, y = min(56, max(0, int(x))), min(56, max(0, int(y)))
+    column, row = x * CELLS // 57, y * CELLS // 57
+    head, line = PLAYHEAD
+    if row == line and head - 1 <= x <= head + 2: return WHITE if head <= x < head + 2 else INK
+    if shade(column, row) <= PATTERN[y % 4][x % 4]: return INK
+    return CREAM if (row, x) < (line, head) else MATCHA
 
 def mix(a, b, t): return tuple(p + (q - p) * t for p, q in zip(a, b))
 
@@ -42,7 +36,7 @@ def color(x, y):
     """The icon at a point. Returns r, g, b, alpha."""
     inside = depth(x, y, 57, 10)
     if inside < 0: return (0, 0, 0, 0)
-    c = CREAM if lit(x, y) else mix(TOP, BOTTOM, y / 57)
+    c = art(x, y)
     if inside < 0.5: c = mix(c, (255, 255, 255), 0.26 - 0.12 * y / 57)  # outline
     return (*c, 1)
 
