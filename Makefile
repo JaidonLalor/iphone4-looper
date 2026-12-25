@@ -25,8 +25,9 @@ $(DEB): $(wildcard src/*.m src/*.h) $(wildcard resources/* resources/fonts/*) Ma
 	cp resources/control build/root/DEBIAN/
 	COPYFILE_DISABLE=1 dpkg-deb --root-owner-group -Zgzip -z1 -b build/root $(DEB)
 
+# Closes the old version too: if iOS kills it instead, its launchd job can linger and block the new one.
 install: $(DEB)
-	$(SSH) 'cat > /var/root/looper.deb && dpkg -i /var/root/looper.deb && rm /var/root/looper.deb && su mobile -c uicache' < $(DEB)
+	$(SSH) 'cat > /var/root/looper.deb && dpkg -i /var/root/looper.deb && rm /var/root/looper.deb && su mobile -c uicache; for job in $$(launchctl list | grep local.looper); do case $$job in UIKit*) launchctl remove "$$job";; esac; done' < $(DEB)
 
 loops:
 	COPYFILE_DISABLE=1 tar --no-xattrs --exclude .DS_Store -C loops -cf - . | $(SSH) 'mkdir -p /var/mobile/Library/Looper && tar -xf - -C /var/mobile/Library/Looper --no-same-owner'
