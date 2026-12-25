@@ -39,7 +39,7 @@ def color(x, y):
     inside = depth(x, y, 57, 10)
     if inside < 0: return (0, 0, 0, 0)
     c = art(x, y)
-    if inside < 0.5: c = mix(c, (255, 255, 255), 0.26 - 0.12 * y / 57)  # outline
+    if inside < 0.7: c = mix(c, (255, 255, 255), 0.46 - 0.18 * y / 57)  # outline
     return (*c, 1)
 
 def draw(scale, path):
