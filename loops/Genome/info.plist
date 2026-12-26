@@ -4,12 +4,16 @@
 <dict>
 	<key>artist</key>
 	<string>Nujabes &amp; Fat Jon</string>
+	<key>beat</key>
+	<real>0.582488</real>
+	<key>firstBeat</key>
+	<real>0.036</real>
 	<key>title</key>
 	<string>Genome</string>
 	<key>wave</key>
 	<data>
-	CgoHCQkNCQkOCwkPCgoQEAQPCQsQAggOCQ0JCg4BDAINDQ8CDQcJEAQLDgsQCgkKAgEB
-	DggQBggHDwkDCQwGEAgHCg4OBA4JDwsLCBAPAw4H
+	Dg4OAggLCgkDCQwJDQgHCg4OBA8IEAsKCBAQBAgNAwoICAkNDwMOCw4JCggQDwQPCAsQ
+	AwsKDggJDgoBDAcIDQ8CDAgIEAQKDwoPCwgNAQEB
 	</data>
 </dict>
 </plist>

@@ -23,6 +23,10 @@ make loops
 
 1. Decode the song with `ffmpeg`.
 2. Find the repeat with `tools/find_loop.c` and cut it with `tools/cut_loop.c`.
-3. Run `python3 tools/add_loop.py <title> <artist>`, then `make loops`.
+3. Run `python3 tools/add_loop.py <title> <artist> <beat> <first>`, with the length of a beat and the time of a downbeat in seconds, then `make loops`.
 
-The fonts are Geist and JetBrains Mono, under the [SIL Open Font License](resources/fonts/OFL.txt).
+If it starts on the wrong beat, move the start with `python3 tools/start_loop.py <title> <samples>`.
+
+For testing over SSH, `uiopen looper:play` presses Play or Stop, `uiopen looper:` slides back to the menu and `uiopen looper:Genome` opens a loop.
+
+The font is Geist, under the [SIL Open Font License](resources/fonts/OFL.txt).

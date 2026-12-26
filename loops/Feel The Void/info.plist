@@ -4,12 +4,16 @@
 <dict>
 	<key>artist</key>
 	<string>Fat Jon</string>
+	<key>beat</key>
+	<real>0.681834</real>
+	<key>firstBeat</key>
+	<real>0.029</real>
 	<key>title</key>
 	<string>Feel The Void</string>
 	<key>wave</key>
 	<data>
-	CwcNDgYHCAsFEAsIBwoHEAYLCQoFEAsGDQcIDRAGCAsKCBABAQsNAxAGCQoKCA0BAQIH
-	BRAOBQgGCQoQBgQEDQUPCgkHCQgQBwkKCgMQCgUJ
+	EAcIBgkHEAcEBA0DEAYICgkIEAcHCwkDEAkGCAsGDA4HBwcMBBALCAcJCA8HCwkKBBAL
+	BgwHCAwPBggJCwcQAQELCwUQBQoJCQUOAQECBwUP
 	</data>
 </dict>
 </plist>

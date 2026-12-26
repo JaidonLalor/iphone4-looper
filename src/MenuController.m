@@ -26,9 +26,9 @@
     _tint.backgroundColor = Tint();
     _tint.layer.cornerRadius = 5;
     [self.contentView addSubview:_tint];
-    _number = AddLabel(self.contentView, CGRectMake(18, 12, 30, 16), Mono(10), Gray());
+    _number = AddLabel(self.contentView, CGRectMake(18, 11, 30, 18), Sans(13), Gray());
     _title = AddLabel(self.contentView, CGRectMake(50, 9, 200, 22), Sans(15), Ink());
-    _time = AddLabel(self.contentView, CGRectMake(242, 12, 60, 16), Mono(10), Gray());
+    _time = AddLabel(self.contentView, CGRectMake(242, 11, 60, 18), Sans(13), Gray());
     _time.textAlignment = NSTextAlignmentRight;
     return self;
 }
@@ -36,7 +36,7 @@
 - (void)show:(Loop *)loop number:(int)number {
     [_loop autorelease];
     _loop = [loop retain];
-    _number.text = [NSString stringWithFormat:@"%02d", number];
+    _number.text = [NSString stringWithFormat:@"%d", number];
     _title.text = loop.title;
     _time.text = ClockString(loop.duration);
     [self update];
@@ -103,8 +103,8 @@
     _now.backgroundColor = Ink();
     _now.layer.cornerRadius = 5;
     [view addSubview:_now];
-    _nowTitle = AddLabel(_now, CGRectMake(14, 13, 160, 20), Sans(15), Paper());
-    _nowPass = AddLabel(_now, CGRectMake(14, 35, 160, 14), Mono(10), [Paper() colorWithAlphaComponent:0.6]);
+    _nowTitle = AddLabel(_now, CGRectMake(14, 12, 160, 20), Sans(15), Paper());
+    _nowPass = AddLabel(_now, CGRectMake(14, 34, 160, 18), Sans(13), Quiet());
     _nowTime = [[[PixelTime alloc] initWithPoint:CGPointMake(248, 21) pixel:3 align:NSTextAlignmentRight] autorelease];
     [_now addSubview:_nowTime];
     _nowIcon = [[[PixelIcon alloc] initWithOrigin:CGPointMake(280, 25)] autorelease];
@@ -128,7 +128,7 @@
     _now.hidden = !loop;
     if (!loop) return;
     SetText(_nowTitle, loop.title);
-    SetText(_nowPass, [NSString stringWithFormat:@"LOOP %02d", player.passes + 1]);
+    SetText(_nowPass, [NSString stringWithFormat:@"Loop %d", player.passes + 1]);
     _nowTime.text = ClockString(player.position);
     _nowTime.color = player.playing ? Matcha() : Gray();
     _nowIcon.icon = player.playing ? IconStop : IconPlay;
@@ -155,7 +155,7 @@
     [_table reloadData];
     [self refresh];
     _timer = [NSTimer scheduledTimerWithTimeInterval:0.25 target:self selector:@selector(refresh) userInfo:nil repeats:YES];
-    NSLog(@"Looper: menu, %d loops, font %@", (int)[_loops count], Sans(10) && Mono(10) ? @"ok" : @"MISSING");
+    NSLog(@"Looper: menu, %d loops, font %@", (int)[_loops count], Sans(10) ? @"ok" : @"MISSING");
 }
 
 - (void)viewWillDisappear:(BOOL)animated {
@@ -182,10 +182,15 @@
 }
 
 - (void)openLoopNamed:(NSString *)title {
-    [self.navigationController popToRootViewControllerAnimated:NO];
+    if ([title isEqualToString:@"play"]) {
+        [[LoopPlayer shared] toggle];
+        return;
+    }
+    BOOL inMenu = self.navigationController.topViewController == self;
+    [self.navigationController popToRootViewControllerAnimated:![title length]];
     for (Loop *loop in [Loop all]) {
         if ([loop.title isEqualToString:title]) {
-            [self open:loop animated:NO];
+            [self open:loop animated:inMenu];
             return;
         }
     }

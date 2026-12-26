@@ -6,13 +6,14 @@ UIColor *Ink(void) { RGB(15, 16, 14); }
 UIColor *Paper(void) { RGB(228, 230, 224); }
 UIColor *Tint(void) { RGB(207, 215, 192); }
 UIColor *Gray(void) { RGB(104, 108, 100); }
+UIColor *Quiet(void) { RGB(143, 145, 140); }
 UIColor *Tile(void) { RGB(62, 75, 50); }
+UIColor *Pine(void) { RGB(40, 49, 32); }
 UIColor *Moss(void) { RGB(43, 53, 34); }
 UIColor *Leaf(void) { RGB(96, 117, 74); }
 UIColor *Matcha(void) { RGB(166, 187, 133); }
 
 UIFont *Sans(CGFloat size) { return [UIFont fontWithName:@"Geist-Regular" size:size]; }
-UIFont *Mono(CGFloat size) { return [UIFont fontWithName:@"JetBrainsMono-Regular" size:size]; }
 
 UILabel *AddLabel(UIView *view, CGRect frame, UIFont *font, UIColor *color) {
     UILabel *label = [[[UILabel alloc] initWithFrame:frame] autorelease];

@@ -4,12 +4,16 @@
 <dict>
 	<key>artist</key>
 	<string>Nujabes</string>
+	<key>beat</key>
+	<real>0.599983</real>
+	<key>firstBeat</key>
+	<real>0.024</real>
 	<key>title</key>
 	<string>City Lights</string>
 	<key>wave</key>
 	<data>
-	DgQQBA4EDwMKAg8DDAUPBQwEDgUMAwwECwENAw4DDwMQBA4EEAQNAg4ECwIQBgwEDQYN
-	Aw0FDAELBAwBDQUPAw0EEAUNBBACCwMPAwsFDwYL
+	DQQPAw8CEAQOBBAEDAMOAgsEEAYMAw4FDQMOBQsBCwQNAQ4FDwMNBBAFDQQQAgoDDwIM
+	BQ8GCwQOBQwDDAMLAQwDDgMPBA8EDgQQBA0CDgQK
 	</data>
 </dict>
 </plist>

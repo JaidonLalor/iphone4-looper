@@ -4,12 +4,16 @@
 <dict>
 	<key>artist</key>
 	<string>J Dilla</string>
+	<key>beat</key>
+	<real>0.659263</real>
+	<key>firstBeat</key>
+	<real>0.047</real>
 	<key>title</key>
 	<string>Colors of You</string>
 	<key>wave</key>
 	<data>
-	DAkCCQQMDwgLCQEGAwUOEAoKAwcDBw0PCgoDBwQGChAHCQECBQYLEAQHBwIGCQwQBQYI
-	AwgIDRAFBwcCBgUNDgsICAEGBAsPCgcJAgcGBQwH
+	CgQGBgkNEAYJCAMHCA0QBwgJAwcFDw8MBwoCCQYMEAwJCgIHBAoQCwkKAQcFDQ8HCwoC
+	CQYNEAkLCgIHBQYOEAsJBAcDBw4QCAoHBgUCARAG
 	</data>
 </dict>
 </plist>

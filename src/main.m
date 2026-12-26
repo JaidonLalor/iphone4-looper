@@ -48,6 +48,7 @@
 
 // looper:          show the menu
 // looper:<title>   open that loop
+// looper:play      press Play or Stop
 - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)source annotation:(id)annotation {
     [_menu openLoopNamed:[[url resourceSpecifier] stringByReplacingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
     return YES;

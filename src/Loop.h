@@ -10,6 +10,8 @@
 @property (nonatomic, readonly) NSString *artist;
 @property (nonatomic, readonly) double duration;
 @property (nonatomic, readonly) NSData *wave; // loudness of 81 equal parts, 0 to 16
+@property (nonatomic, readonly) double beat; // seconds
+@property (nonatomic, readonly) double firstBeat; // where a downbeat falls, in seconds
 - (NSString *)pathTo:(NSString *)file;
 
 @end

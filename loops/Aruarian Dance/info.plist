@@ -4,6 +4,10 @@
 <dict>
 	<key>artist</key>
 	<string>Nujabes</string>
+	<key>beat</key>
+	<real>0.604697</real>
+	<key>firstBeat</key>
+	<real>0.007</real>
 	<key>title</key>
 	<string>Aruarian Dance</string>
 	<key>wave</key>

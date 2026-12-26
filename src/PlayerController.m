@@ -1,9 +1,12 @@
 #import "PlayerController.h"
 #import "Controls.h"
+#import "Dancer.h"
 #import "LoopPlayer.h"
 #import "Pixels.h"
 #import "Theme.h"
 #import <QuartzCore/QuartzCore.h>
+
+static const BOOL kShowDancer = NO; // set to YES to bring him back, bottom right
 
 @implementation PlayerController {
     Loop *_loop;
@@ -12,6 +15,7 @@
     PixelIcon *_playIcon;
     UILabel *_playLabel, *_pass;
     DotMeter *_meter;
+    Dancer *_dancer;
     CADisplayLink *_link;
     float _levels[DotColumns];
     int _frames; // while scrubbing
@@ -23,22 +27,25 @@
 }
 
 - (UIView *)addTile:(CGFloat)x {
-    UIView *tile = [[[UIView alloc] initWithFrame:CGRectMake(x, 248, 154, 154)] autorelease];
+    UIView *tile = [[[UIView alloc] initWithFrame:CGRectMake(x, 254, 154, 154)] autorelease];
     tile.backgroundColor = Tile();
     tile.layer.cornerRadius = 5;
     [self.view addSubview:tile];
     return tile;
 }
 
-- (UILabel *)addButton:(CGFloat)x icon:(PixelIcon **)icon action:(SEL)action {
-    *icon = [[[PixelIcon alloc] initWithOrigin:CGPointMake(x + 14, 424)] autorelease];
-    (*icon).color = Paper();
-    [self.view addSubview:*icon];
+- (UIButton *)addButton:(CGRect)frame action:(SEL)action {
     UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
-    button.frame = CGRectMake(x, 402, 154, 58);
+    button.frame = frame;
     [button addTarget:self action:action forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:button];
-    return AddLabel(self.view, CGRectMake(x + 36, 423, 80, 16), Mono(10), Paper());
+    return button;
+}
+
+- (PixelIcon *)addIcon:(CGPoint)origin {
+    PixelIcon *icon = [[[PixelIcon alloc] initWithOrigin:origin] autorelease];
+    [self.view addSubview:icon];
+    return icon;
 }
 
 - (void)loadView {
@@ -46,14 +53,22 @@
     view.backgroundColor = Ink();
     self.view = view;
 
-    UIColor *quiet = [Paper() colorWithAlphaComponent:0.6];
-    AddLabel(view, CGRectMake(18, 16, 284, 20), Sans(15), Paper()).text = _loop.title;
-    AddLabel(view, CGRectMake(18, 37, 284, 14), Mono(10), quiet).text = [_loop.artist uppercaseString];
-    _pass = AddLabel(view, CGRectMake(18, 112, 140, 14), Mono(10), quiet);
-    UILabel *duration = AddLabel(view, CGRectMake(162, 112, 140, 14), Mono(10), quiet);
-    duration.textAlignment = NSTextAlignmentRight;
-    duration.text = ClockString(_loop.duration);
-    _time = [[[PixelTime alloc] initWithPoint:CGPointMake(18, 136) pixel:12 align:NSTextAlignmentLeft] autorelease];
+    [self addButton:CGRectMake(0, 0, 150, 60) action:@selector(menu)];
+    PixelIcon *menuIcon = [self addIcon:CGPointMake(18, 20)];
+    menuIcon.icon = IconMenu;
+    menuIcon.color = Quiet();
+    AddLabel(view, CGRectMake(40, 18, 80, 18), Sans(13), Quiet()).text = @"Menu";
+
+    AddLabel(view, CGRectMake(176, 15, 140, 24), Sans(18), Paper()).text = _loop.title;
+    UILabel *artist = AddLabel(view, CGRectMake(176, 38, 140, 24), Sans(18), Quiet());
+    artist.numberOfLines = 0;
+    artist.text = [_loop.artist stringByReplacingOccurrencesOfString:@" & " withString:@"\n& "];
+    [artist sizeToFit];
+
+    // Beside the clock, the tops of the letters level with its top edge
+    _pass = AddLabel(view, CGRectMake(258, 138, 60, 18), Sans(13), Quiet());
+    AddLabel(view, CGRectMake(258, 156, 60, 18), Sans(13), Quiet()).text = ClockString(_loop.duration);
+    _time = [[[PixelTime alloc] initWithPoint:CGPointMake(18, 142) pixel:12 align:NSTextAlignmentLeft] autorelease];
     [view addSubview:_time];
 
     _meter = [[[DotMeter alloc] initWithOrigin:CGPointMake(14, 14)] autorelease];
@@ -62,10 +77,15 @@
     [_text addTarget:self action:@selector(scrubbed) forControlEvents:UIControlEventEditingDidEnd];
     [[self addTile:162] addSubview:_text];
 
-    PixelIcon *menuIcon;
-    [self addButton:4 icon:&menuIcon action:@selector(menu)].text = @"MENU";
-    menuIcon.icon = IconMenu;
-    _playLabel = [self addButton:162 icon:&_playIcon action:@selector(toggle)];
+    UIButton *play = [self addButton:CGRectMake(4, 412, 154, 44) action:@selector(toggle)];
+    play.backgroundColor = Pine();
+    play.layer.cornerRadius = 5;
+    _playIcon = [self addIcon:CGPointMake(18, 427)];
+    _playLabel = AddLabel(view, CGRectMake(40, 425, 80, 18), Sans(13), Matcha());
+    if (kShowDancer) {
+        _dancer = [[[Dancer alloc] initWithOrigin:CGPointMake(274, 424)] autorelease];
+        [view addSubview:_dancer];
+    }
 }
 
 - (BOOL)loaded {
@@ -111,11 +131,13 @@
     } else _text.progress = loaded ? player.position / _loop.duration : 0;
 
     _time.text = ClockString(_text.progress * _loop.duration);
-    SetText(_pass, [NSString stringWithFormat:@"LOOP %02d", loaded ? player.passes + 1 : 1]);
+    SetText(_pass, [NSString stringWithFormat:@"Loop %d", loaded ? player.passes + 1 : 1]);
     _time.color = playing ? Paper() : Gray();
     _playIcon.icon = playing ? IconStop : IconPlay;
-    _playIcon.color = _playLabel.textColor = loaded ? Paper() : Gray();
-    SetText(_playLabel, playing ? @"STOP" : @"PLAY");
+    _playIcon.color = _playLabel.textColor = loaded ? Matcha() : Gray();
+    SetText(_playLabel, playing ? @"Stop" : @"Play");
+    if (playing) [_dancer danceAtBeat:(player.position - _loop.firstBeat) / _loop.beat];
+    else [_dancer restAtTime:link.timestamp];
 
     float now[DotColumns] = {0};
     if (playing) [player getLevels:now count:DotColumns];

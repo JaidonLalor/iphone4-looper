@@ -4,7 +4,7 @@ static NSString *const kLibrary = @"/var/mobile/Library/Looper";
 
 @implementation Loop
 
-@synthesize folder = _folder, title = _title, artist = _artist, duration = _duration, wave = _wave;
+@synthesize folder = _folder, title = _title, artist = _artist, duration = _duration, wave = _wave, beat = _beat, firstBeat = _firstBeat;
 
 + (NSArray *)all {
     NSMutableArray *loops = [NSMutableArray array];
@@ -30,6 +30,8 @@ static NSString *const kLibrary = @"/var/mobile/Library/Looper";
     _artist = [[info objectForKey:@"artist"] copy];
     _duration = bytes / 4 / 44100.0;
     _wave = [[info objectForKey:@"wave"] retain];
+    _beat = [[info objectForKey:@"beat"] doubleValue] ?: 0.6;
+    _firstBeat = [[info objectForKey:@"firstBeat"] doubleValue];
     return self;
 }
 
