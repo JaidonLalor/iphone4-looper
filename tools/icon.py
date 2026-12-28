@@ -4,7 +4,7 @@ An icon is a function that gives the color at a point of the 57 point badge.
 """
 import math, struct, sys, zlib
 
-INK, CREAM, MATCHA, WHITE = (13, 14, 13), (232, 234, 226), (166, 187, 133), (255, 255, 255)
+INK, CREAM, MATCHA, WHITE = (13, 14, 13), (232, 234, 226), (162, 193, 112), (255, 255, 255)
 MARGIN, SIZE = 7.5, 42  # of black around the drawing, and its width, in points
 CELL = 6  # points across a cell of even shade
 PATTERN = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]

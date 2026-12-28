@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Draw the home screen icon: a music note in the player's dithered cream and matcha, in front of
-the visualizer's dots.
+the visualizer's dots, which fade in from two corners.
 
 usage: make_icon.py <folder> [zoomed preview.png]
 """
 from icon import *
 
-LIT, UNLIT = (54, 66, 43), (27, 32, 23)
 PITCH = 4  # points between dots. The first is half a point in, so they run off the edge.
-LEVELS = [9, 11, 12, 9, 10, 7, 5, 6, 8, 5, 4, 6, 3, 2, 2]  # dots lit in each column, from the bottom
+LEVELS = [10, 10, 9, 8, 7, 6, 5, 5, 4, 4, 3, 3, 2, 2, 2]  # dots in each column, from the bottom
+CORNER = [0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 3, 3, 4, 5, 6]  # and hanging from the top
+GREENS = [(96, 117, 74), (48, 59, 37), (24, 30, 20)]  # from the edge of the badge inward
+BRIGHT, CORNER_BRIGHT = 0.58, 0.41
 
 def curve(a, b, c, d):
     """Points along a bezier curve."""
@@ -32,11 +34,18 @@ def crowded(x, y):
     return any(note(x + math.cos(k * math.pi / 4) + a, y + math.sin(k * math.pi / 4) + b)
                for k in range(8) for a in (-1.5, 0, 1.5) for b in (-1.5, 0, 1.5))
 
+def green(t, bright):
+    """A dot's color. t is 0 at the edge of the badge and 1 where the dots end."""
+    t = min(t, 1) * 2
+    return mix(INK, mix(GREENS[0], GREENS[1], t) if t < 1 else mix(GREENS[1], GREENS[2], t - 1), bright)
+
 def meter():
     """The visualizer's dots, by column and row."""
-    count = len(LEVELS)
-    return {(i, j): LIT if count - j <= LEVELS[i] else UNLIT for i in range(count) for j in range(count)
-            if not crowded(0.5 + i * PITCH - MARGIN, 0.5 + j * PITCH - MARGIN)}
+    found, last = {}, len(LEVELS) - 1
+    for i in range(last + 1):
+        for k in range(LEVELS[i]): found[i, last - k] = green(k / (LEVELS[i] - 1), BRIGHT)
+        for k in range(CORNER[i]): found[i, k] = green((k + (last - i) * 0.6) / 6.5, CORNER_BRIGHT)
+    return {(i, j): c for (i, j), c in found.items() if not crowded(0.5 + i * PITCH - MARGIN, 0.5 + j * PITCH - MARGIN)}
 
 def pixels():
     """The note's 1 point dots."""
